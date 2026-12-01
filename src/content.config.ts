@@ -18,7 +18,9 @@ const guns = defineCollection({
       price: z.string().optional(), // leave out to show "Call for price"
       specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       goodFor: z.array(z.string()).default([]),
-      image: z.object({ src: image(), alt: z.string() }).optional(),
+      // fit: contain for manufacturer cutouts on white (shown whole on a white panel);
+      // the default, cover, fills the card for staged photos like the Tikka's
+      image: z.object({ src: image(), alt: z.string(), fit: z.enum(['cover', 'contain']).default('cover') }).optional(),
     }),
 });
 
