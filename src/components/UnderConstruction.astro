@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from './Icon.astro';
 import { site } from '../data/site';
 ---
 
@@ -26,42 +25,9 @@ import { site } from '../data/site';
         Our new website is <span class="text-blaze-500">on its way.</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg text-stone-300">
-        We're putting the finishing touches on it. In the meantime, give us a call or stop by the shop for rifles,
-        shotguns, handguns, reloading supplies and blackpowder.
+        We're putting the finishing touches on it. Check back soon for rifles, shotguns, handguns, reloading supplies
+        and blackpowder.
       </p>
-
-      <ul class="mt-10 space-y-4 text-stone-200">
-        <li class="flex items-start gap-3">
-          <span class="mt-0.5 text-blaze-400"><Icon name="pin" /></span>
-          <address class="not-italic">
-            {site.address.street}<br />
-            {site.address.city}, {site.address.state} {site.address.zip}
-          </address>
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="text-blaze-400"><Icon name="phone" /></span>
-          <a href={site.phoneHref} class="font-medium hover:text-blaze-300">{site.phone}</a>
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="text-blaze-400"><Icon name="mail" /></span>
-          <a href={`mailto:${site.email}`} class="font-medium break-all hover:text-blaze-300">{site.email}</a>
-        </li>
-      </ul>
-
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a
-          href={site.phoneHref}
-          class="rounded-md bg-blaze-500 px-6 py-3 font-semibold text-stone-950 shadow-lg shadow-blaze-900/30 transition-colors hover:bg-blaze-600"
-          >Call the shop</a
-        >
-        <a
-          href={site.mapsUrl}
-          target="_blank"
-          rel="noopener"
-          class="rounded-md border border-stone-600 px-6 py-3 font-semibold text-stone-100 transition-colors hover:border-blaze-400 hover:text-blaze-300"
-          >Get directions</a
-        >
-      </div>
     </div>
   </section>
 </BaseLayout>

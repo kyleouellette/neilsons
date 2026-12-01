@@ -9,7 +9,7 @@ import oswaldFont from '@fontsource-variable/oswald/files/oswald-latin-wght-norm
 interface Props {
   title?: string;
   description?: string;
-  /** Omit the site header and footer (e.g. the under-construction page) */
+  /** Omit the site header, footer and business structured data (e.g. the under-construction page) */
   bare?: boolean;
 }
 
@@ -54,7 +54,7 @@ const localBusiness = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#1c1917" />
-    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    {!bare && <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />}
     <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={oswaldFont} as="font" type="font/woff2" crossorigin />
 
