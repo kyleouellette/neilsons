@@ -39,17 +39,17 @@ export const specialties = [
   {
     title: 'Upland & Migratory Birds',
     body: 'Over/unders, side-by-sides and pumps for grouse coverts and duck blinds alike.',
-    icon: 'bird',
+    icon: 'goose',
   },
   {
     title: 'Wild Turkey',
     body: 'Turkey-ready shotguns, chokes and loads to close the deal in the spring woods.',
-    icon: 'feather',
+    icon: 'turkey',
   },
   {
     title: 'Small Game',
     body: 'Rimfires and light shotguns for squirrel, rabbit and a great first gun.',
-    icon: 'leaf',
+    icon: 'rabbit',
   },
   {
     title: 'Skeet & Target',
