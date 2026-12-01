@@ -15,6 +15,7 @@ caliber: {{caliber}}
 # image:
 #   src: ./{{slug}}.jpg
 #   alt: {{make}} {{model}} on a display stand
+#   fit: contain            # for a manufacturer cutout on white; leave out for your own photo
 ---
 
 <!-- Write a sentence or two on why this one is worth a look, then delete this comment. -->

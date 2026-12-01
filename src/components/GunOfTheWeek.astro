@@ -14,6 +14,7 @@ const [current, ...rest] = guns;
 const gun = current?.data;
 const previous = rest.slice(0, 3).map((g) => g.data);
 const { Content } = current ? await render(current) : { Content: null };
+const contain = gun?.image?.fit === 'contain';
 
 // weekOf is parsed as UTC midnight, so format in UTC to keep the same calendar day
 const fmt = (d: Date) =>
@@ -38,8 +39,11 @@ const fmt = (d: Date) =>
     <div class="mt-10 grid gap-10 lg:grid-cols-5">
       {/* Photo / illustration card */}
       <div
-        class="topo relative flex aspect-[4/3] items-center justify-center self-start overflow-hidden rounded-2xl bg-stone-900 lg:col-span-3"
-        style={gun.image && `aspect-ratio: ${gun.image.src.width} / ${gun.image.src.height}`}
+        class:list={[
+          'relative flex items-center justify-center self-start overflow-hidden rounded-2xl lg:col-span-3',
+          contain ? 'aspect-[16/10] bg-white ring-1 ring-stone-200 dark:ring-stone-700' : 'topo aspect-[4/3] bg-stone-900',
+        ]}
+        style={gun.image && !contain && `aspect-ratio: ${gun.image.src.width} / ${gun.image.src.height}`}
       >
         {
           gun.image ? (
@@ -51,7 +55,7 @@ const fmt = (d: Date) =>
               sizes="(min-width: 1152px) 650px, (min-width: 1024px) 57vw, 100vw"
               loading="lazy"
               decoding="async"
-              class="absolute inset-0 size-full object-cover"
+              class:list={['absolute inset-0 size-full', contain ? 'object-contain p-6 pb-14 sm:p-10 sm:pb-16' : 'object-cover']}
             />
           ) : (
             <svg viewBox="0 0 600 140" class="w-full p-6 text-stone-200" aria-hidden="true">
