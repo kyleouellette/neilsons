@@ -16,14 +16,16 @@ export const site = {
   phone: '(207) 629-9163',
   phoneHref: 'tel:+12076299163',
   email: 'support@neilsonssportinggoods.com',
-  // TODO: swap for the shop's direct Yelp business URL once confirmed
   yelpUrl:
-    'https://www.yelp.com/search?find_desc=Neilson%27s+Sporting+Goods&find_loc=Farmingdale%2C+ME',
+    'https://www.yelp.com/biz/neilsons-sporting-goods-and-hamilton-gun-farmingdale?osq=Neilson%27s+Sporting+Goods',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=726+Maine+Ave%2C+Farmingdale%2C+ME+04344',
 };
 
-// Store hours, grouped for display
+// Usual store hours, grouped for display. Gary sets his own schedule, so these are typical,
+// not guaranteed: the site never claims "open now" and always points people to call ahead.
+export const openDays = 'Tuesday – Saturday';
+export const hoursNote = 'Gary keeps his own hours, so give us a call before you make the drive.';
 export const hours = [
   { days: 'Tuesday – Friday', time: '9am – 6pm' },
   { days: 'Saturday', time: '9am – 3:30pm' },
@@ -72,6 +74,7 @@ export const reviews = [
   },
   {
     date: 'October 2024',
+    // TODO: name was truncated when copied from Yelp; replace with the reviewer's name as shown there
     author: 'ristophe Ri',
     body: 'These guys are the best. Period. Do your business here.',
   },

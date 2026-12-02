@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 
@@ -22,7 +23,7 @@ const links = [
       >
       <span class="leading-tight">
         <span class="block font-display text-xl font-semibold tracking-wide uppercase">{site.shortName}</span>
-        <span class="block text-xs tracking-widest text-stone-500 uppercase dark:text-stone-400"
+        <span class="hidden text-xs tracking-widest text-stone-500 uppercase sm:block dark:text-stone-400"
           >Sporting Goods · Est. {site.established}</span
         >
       </span>
@@ -39,10 +40,23 @@ const links = [
           </a>
         ))
       }
+      <a
+        href={site.phoneHref}
+        class="inline-flex items-center gap-1.5 rounded-md bg-blaze-500 px-3 py-2 text-sm font-semibold text-stone-950 transition-colors hover:bg-blaze-600"
+        ><Icon name="phone" class="size-4" /><span class="lg:hidden">Call</span><span class="hidden lg:inline"
+          >{site.phone}</span
+        ></a
+      >
       <ThemeToggle />
     </nav>
 
     <div class="flex items-center gap-2 md:hidden">
+      <a
+        href={site.phoneHref}
+        aria-label={`Call ${site.phone}`}
+        class="inline-flex h-11 items-center gap-1.5 rounded-md bg-blaze-500 px-3 text-sm font-semibold text-stone-950 transition-colors hover:bg-blaze-600"
+        ><Icon name="phone" class="size-4" />Call</a
+      >
       <ThemeToggle />
       <button
         id="menu-btn"

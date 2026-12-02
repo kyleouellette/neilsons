@@ -1,5 +1,5 @@
 ---
-import { hours, site } from '../data/site';
+import { site } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
@@ -11,29 +11,14 @@ const year = new Date().getFullYear();
       <p class="mt-2 text-sm">{site.tagline}</p>
     </div>
     <div class="text-sm">
-      <p class="font-semibold text-stone-200">Find us</p>
-      <address class="mt-2 not-italic">
-        {site.address.street}<br />
-        {site.address.city}, {site.address.state} {site.address.zip}
-      </address>
+      <p class="font-semibold text-stone-200">Get in touch</p>
       <p class="mt-1">
         <a href={site.phoneHref} class="inline-block py-1.5 hover:text-white">{site.phone}</a><br />
-        <a href={`mailto:${site.email}`} class="inline-block py-1.5 break-all hover:text-white">{site.email}</a>
+        <a href={`mailto:${site.email}`} class="inline-block py-1.5 break-all hover:text-white">{site.email}</a><br />
+        <a href={site.mapsUrl} target="_blank" rel="noopener" class="inline-block py-1.5 text-blaze-400 hover:text-blaze-300"
+          >Get directions →<span class="sr-only"> (opens in a new tab)</span></a
+        >
       </p>
-      <a href={site.mapsUrl} target="_blank" rel="noopener" class="inline-block py-1.5 text-blaze-400 hover:text-blaze-300"
-        >Get directions →</a
-      >
-      <p class="mt-4 font-semibold text-stone-200">Hours</p>
-      <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
-        {
-          hours.map((h) => (
-            <>
-              <dt>{h.days}</dt>
-              <dd>{h.time}</dd>
-            </>
-          ))
-        }
-      </dl>
     </div>
     <div class="text-sm">
       <p class="font-semibold text-stone-200">Been in?</p>
