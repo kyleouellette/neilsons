@@ -15,6 +15,7 @@ const guns = defineCollection({
       caliber: z.string(),
       action: z.string().optional(),
       condition: z.enum(['New', 'Used', 'Consignment']).optional(),
+      status: z.enum(['In stock', 'On order', 'Sold']).default('In stock'),
       price: z.string().optional(), // leave out to show "Call for price"
       specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       goodFor: z.array(z.string()).default([]),

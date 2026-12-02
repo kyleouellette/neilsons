@@ -5,6 +5,7 @@ model: {{model}}
 caliber: {{caliber}}
 # action: Bolt action
 # condition: New            # New | Used | Consignment
+# status: Sold             # In stock (default) | On order | Sold
 # price: $1,099             # leave out to show "Call for price"
 # specs:
 #   - { label: Barrel, value: 22 in. }

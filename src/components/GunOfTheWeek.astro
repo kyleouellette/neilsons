@@ -1,6 +1,10 @@
 ---
 import { Picture } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const statusDot = { 'In stock': 'bg-emerald-500', 'On order': 'bg-amber-400', Sold: 'bg-stone-400' } as const;
 
 // Guns dated after the build day (in Maine) stay hidden until a later build.
 // `npm run dev` shows them so queued weeks can be previewed.
@@ -24,7 +28,7 @@ const fmt = (d: Date) =>
 {gun && Content && (
 <section id="gun-of-the-week" class="scroll-mt-20 bg-white py-16 sm:py-24 dark:bg-stone-900">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
       <div>
         <p class="text-sm font-semibold tracking-widest text-blaze-700 uppercase dark:text-blaze-400">
           Gun of the Week
@@ -33,7 +37,7 @@ const fmt = (d: Date) =>
           {gun.make} <span class="text-blaze-700 dark:text-blaze-400">{gun.model}</span>
         </h2>
       </div>
-      <p class="text-sm text-stone-500 dark:text-stone-400">Week of {fmt(gun.weekOf)}</p>
+      <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">Week of {fmt(gun.weekOf)}</p>
     </div>
 
     <div class="mt-10 grid gap-10 lg:grid-cols-5">
@@ -76,10 +80,16 @@ const fmt = (d: Date) =>
             </svg>
           )
         }
-        {gun.condition && <span
-          class="absolute top-4 left-4 rounded-full bg-blaze-500 px-3 py-1 text-xs font-bold tracking-wider text-stone-950 uppercase shadow"
-          >{gun.condition}</span
-        >}
+        <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-stone-950/80 px-3 py-1 text-xs font-bold tracking-wider text-white uppercase shadow">
+            <span class:list={['size-2 rounded-full', statusDot[gun.status]]} aria-hidden="true"></span>
+            {gun.status}
+          </span>
+          {gun.condition && <span
+            class="rounded-full bg-blaze-500 px-3 py-1 text-xs font-bold tracking-wider text-stone-950 uppercase shadow"
+            >{gun.condition}</span
+          >}
+        </div>
         <p
           class="absolute right-4 bottom-4 rounded bg-stone-950/70 px-2 py-1 font-display text-sm tracking-widest text-stone-200 uppercase"
         >
@@ -115,13 +125,20 @@ const fmt = (d: Date) =>
           </ul>
         </div>
 
-        <div class="mt-8 flex flex-wrap items-center gap-4 lg:mt-auto lg:pt-8">
+        <div class="mt-8 lg:mt-auto lg:pt-8">
           <p class="font-display text-3xl font-bold">{gun.price ?? 'Call for price'}</p>
-          <a
-            href="#visit"
-            class="rounded-md bg-blaze-500 px-5 py-3 font-semibold text-stone-950 shadow-sm transition-colors hover:bg-blaze-600"
-            >Come see it in person</a
-          >
+          <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={site.phoneHref}
+              class="inline-flex items-center gap-2 rounded-md bg-blaze-500 px-5 py-3 font-semibold text-stone-950 shadow-sm transition-colors hover:bg-blaze-600"
+              ><Icon name="phone" class="size-5" />Call {site.phone}<span class="sr-only"> about the {gun.make} {gun.model}</span></a
+            >
+            <a
+              href="#visit"
+              class="py-2 font-semibold text-stone-700 underline decoration-blaze-500 decoration-2 underline-offset-4 transition-colors hover:text-blaze-700 dark:text-stone-200 dark:hover:text-blaze-400"
+              >Plan a visit</a
+            >
+          </div>
         </div>
       </div>
     </div>
@@ -140,6 +157,10 @@ const fmt = (d: Date) =>
                   {p.make} {p.model}
                 </p>
                 <p class="text-sm text-stone-600 dark:text-stone-400">{p.caliber}</p>
+                <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-600 uppercase dark:text-stone-300">
+                  <span class:list={['size-2 rounded-full', statusDot[p.status]]} aria-hidden="true"></span>
+                  {p.status}
+                </p>
               </li>
             ))}
           </ul>
